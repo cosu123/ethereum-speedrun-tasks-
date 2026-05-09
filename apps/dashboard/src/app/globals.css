@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080B11;
+  --surface: #0D1117;
+  --elevated: #161B22;
+  --border: #21262D;
+  --cyan: #00D4FF;
+  --green: #00FF88;
+  --red: #FF4444;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+body {
+  background: var(--bg);
+  color: #E6EDF3;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Terminal grid background */
+.terminal-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glowing border animations */
+.border-glow-cyan {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1), inset 0 0 15px rgba(0, 212, 255, 0.05);
+}
+
+.border-glow-green {
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+}
+
+.border-glow-red {
+  border-color: rgba(255, 68, 68, 0.3);
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.1);
+}
+
+/* Panel styles */
+.panel {
+  @apply bg-terminal-surface border border-terminal-border rounded-lg;
+}
+
+.panel-elevated {
+  @apply bg-terminal-elevated border border-terminal-border rounded-lg;
+}
+
+/* Signal badges */
+.signal-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-mono font-semibold border;
+}
+
+/* Scanline animation overlay */
+@keyframes scanline {
+  0% { transform: translateY(-100%); opacity: 0.03; }
+  100% { transform: translateY(100vh); opacity: 0.03; }
+}
+
+.scanline-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(transparent, rgba(0, 212, 255, 0.05), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Number counter animations */
+.number-animate {
+  transition: all 0.5s ease-out;
+}
+
+/* Confidence bar */
+.confidence-bar {
+  @apply h-1.5 rounded-full;
+  transition: width 0.8s ease-out;
+}
